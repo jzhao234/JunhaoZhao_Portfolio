@@ -1,0 +1,12 @@
+version: 2
+updates:
+  # Keeps the SHA-pinned actions in ci.yml current. npm security updates come
+  # from Dependabot security updates, which this file does not change.
+  # Supply-chain cooldown: Dependabot waits a week before proposing a fresh
+  # release, so a compromised version is usually yanked before it reaches us.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
