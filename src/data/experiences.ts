@@ -25,6 +25,7 @@ export const experiences: ExperienceType[] = [
       "Built ElcanoTek's central authentication service from the ground up in Go, now the single sign-on every client deployment runs on, with Argon2id passwords, TOTP two-factor authentication, PKCE handoffs, and signed two-way role sync with Fleet, hardened through 20 security-review PRs across four repositories.",
       "Cut branded-email generation time 4.6–14.6x and model cost 86–94% by replacing model-written HTML with a deterministic renderer validated in an 80-run A/B benchmark, and parallelized MCP connector startup (up to 4.5x faster) with a deterministic tool catalog so the LLM prompt cache keeps hitting.",
       "Build the data layer behind AI deal agents for programmatic advertising: guard-railed natural-language SQL over multi-billion-row S3 ad logs with AWS Athena at under a cent per typical query, an MCP server for onboarding a new SSP, and performance analysis of a 192K-QPS fraud-detection service running inside an ad exchange.",
+      "Built an autonomous coding-agent factory for the Fleet codebase: scouts file evidence-backed tickets, agents fix each one in an isolated git worktree, and a deterministic Python orchestrator gates every PR on CI, independent model review, and guard rules before merging; 43 PRs merged in its first two weeks.",
     ],
     skills: ["Go", "TypeScript", "Next.js", "Python", "PostgreSQL", "SQL", "AWS Amazon S3", "MCP"],
     importance: 1,
