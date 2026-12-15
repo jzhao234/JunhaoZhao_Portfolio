@@ -1,0 +1,65 @@
+name: Resume PDF
+
+# Builds resume/resume.tex into public/files/Junhao_Zhao_Resume.pdf and commits the PDF to the
+# branch whose push changed the source. On a pull request branch the Vercel preview then serves
+# the new PDF, and merging ships the source and its PDF in one deploy.
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - resume/**
+      - scripts/build-resume.sh
+      - .github/workflows/resume.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: resume-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # push the rebuilt PDF to this branch
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # full history, to tell whether the PDF is older than its source
+
+      # A merge to main carries the PDF its branch already built, so it is skipped here
+      # instead of being rebuilt and committed a second time.
+      - name: Check whether the PDF is older than its source
+        id: stale
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          src=$(git log -1 --format=%H -- resume scripts/build-resume.sh)
+          pdf=$(git log -1 --format=%H -- public/files/Junhao_Zhao_Resume.pdf)
+          if [ "$EVENT" != workflow_dispatch ] && git merge-base --is-ancestor "$src" "$pdf"; then
+            echo "The PDF was built from the current source; nothing to do."
+            echo "rebuild=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "rebuild=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build the PDF
+        if: steps.stale.outputs.rebuild == 'true'
+        run: scripts/build-resume.sh
+
+      # A push made with GITHUB_TOKEN starts no workflows, so this commit cannot loop.
+      - name: Commit the PDF
+        if: steps.stale.outputs.rebuild == 'true'
+        run: |
+          if git diff --quiet -- public/files/Junhao_Zhao_Resume.pdf; then
+            echo "The PDF did not change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/files/Junhao_Zhao_Resume.pdf
+          git commit -m "chore(resume): rebuild the PDF from resume/resume.tex"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
