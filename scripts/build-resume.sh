@@ -10,10 +10,16 @@ set -euo pipefail
 IMAGE="docker.io/texlive/texlive@sha256:4817e449593b3a0ae547200910a337721633926d5dbcd3116ec718e3be1f988d"
 OUT="public/files/Junhao_Zhao_Resume.pdf"
 
-engine="${CONTAINER_ENGINE:-$(command -v docker || command -v podman || true)}"
+engine="${CONTAINER_ENGINE:-}"
 if [ -z "$engine" ]; then
-  echo "build-resume: needs docker or podman" >&2
-  exit 1
+  if command -v docker >/dev/null; then
+    engine=docker
+  elif command -v podman >/dev/null; then
+    engine=podman
+  else
+    echo "build-resume: needs docker or podman" >&2
+    exit 1
+  fi
 fi
 
 root="$(git rev-parse --show-toplevel)"
