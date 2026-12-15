@@ -34,9 +34,11 @@ src/
 ├── data/                # Typed project, experience, and skill content
 └── utils/               # Skill categorization and image/text helpers
 public/
-├── files/               # Downloadable resume
+├── files/               # Downloadable resume (built from resume/)
 ├── logo/                # Organization and technology marks
 └── projects/            # Project screenshots grouped by project
+resume/                  # LaTeX source of the resume
+scripts/                 # build-resume.sh: resume/ to public/files/
 ```
 
 Project and experience content lives in `src/data/` rather than inside page
@@ -85,6 +87,24 @@ remain factual.
 The visual system and component conventions are documented in
 [master.md](./master.md). Content updates should use those existing patterns
 instead of introducing one-off styling.
+
+## Updating the resume
+
+The resume's source is `resume/resume.tex`. The site serves the PDF built
+from it, `public/files/Junhao_Zhao_Resume.pdf`, so edit the `.tex` and never
+the PDF.
+
+Push a change to `resume/` on any branch and the **Resume PDF** workflow
+(`.github/workflows/resume.yml`) compiles it and commits the new PDF to that
+branch. On a pull request the Vercel preview then serves the new PDF, and
+merging ships the source and its PDF together. A merge to `main` is not
+rebuilt, because it already carries the PDF its branch built. A direct push
+to `main` is rebuilt and deploys a second time once the PDF commit lands.
+
+To preview locally, run `scripts/build-resume.sh`. It compiles inside the
+same pinned TeX Live image as the workflow, so it needs docker or podman but
+no TeX installation. The PDF commit made by the workflow does not start the
+CI workflow; it changes only the PDF.
 
 ## Production
 

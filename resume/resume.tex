@@ -1,0 +1,191 @@
+%-------------------------
+% Resume in LaTeX — Junhao Zhao (Elcano-tailored)
+%-------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+% ====== MARGINS & BASICS ======
+\usepackage[
+  left=0.5in,
+  right=0.5in,
+  top=0.4in,
+  bottom=0.4in,
+]{geometry}
+\usepackage{latexsym}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{hyphenat}
+\usepackage{fontawesome}
+\usepackage{parskip}
+\usepackage{etoolbox}
+\input{glyphtounicode}
+
+\newtoggle{is_long_version}
+\settoggle{is_long_version}{false}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% ====== SECTION STYLING ======
+\titleformat{\section}{\scshape\raggedright\large}{}{0em}{}[\color{black}\titlerule]
+\titlespacing*{\section}{0pt}{3pt}{3pt}
+\linespread{1.01}
+\setlength{\parskip}{0pt}
+
+% ====== BULLETS ======
+\setlist[itemize]{itemsep=0pt}
+\def\vspaceAfterBullets{3.5pt}
+\def\bulletIndent{20pt}
+\setlist[itemize,1]{label=$\vcenter{\hbox{\tiny$\bullet$}}$}
+\setlist[itemize,2]{label=$\vcenter{\hbox{\tiny$\bullet$}}$}
+\setlist[itemize,3]{label=$\vcenter{\hbox{\tiny$\circ$}}$}
+
+% ====== MACROS ======
+\newcommand{\bulletItem}[1]{\item\small{#1}}
+\newcommand{\companyNameAndLocationHeading}[2]{%
+  \item
+  \begin{tabular*}{1.0\textwidth}[b]{l@{\extracolsep{\fill}}r}
+    \textbf{#1} & #2
+  \end{tabular*}
+}
+\newcommand{\titleAndDateHeading}[2]{%
+  \item
+  \begin{tabular*}{1.0\textwidth}[b]{l@{\extracolsep{\fill}}r}
+    {\bfseries\itshape\small #1} & \itshape\small #2
+  \end{tabular*}
+}
+\newcommand{\resumeProjectHeading}[2]{%
+  \item
+  \begin{tabular*}{1.0\textwidth}[b]{l@{\extracolsep{\fill}}r}
+    \small #1 & #2
+  \end{tabular*}
+}
+\newcommand{\sectionListStart}{\begin{itemize}[leftmargin=0pt,label={}]}
+\newcommand{\sectionListEnd}{\end{itemize}}
+\newcommand{\outerBulletListStart}{\begin{itemize}[leftmargin=\bulletIndent]}
+\newcommand{\outerBulletListEnd}{\end{itemize}\vspace{\vspaceAfterBullets}}
+\newcommand{\innerBulletListStart}{\begin{itemize}[leftmargin=\bulletIndent]}
+\newcommand{\innerBulletListEnd}{\end{itemize}}
+\newcommand{\bref}[2]{\href{#1}{\color{blue}{#2}}}
+
+% ====== DOCUMENT ======
+\begin{document}
+
+%---------- HEADER ----------
+\def\spaceAfterLogo{0.5pt}
+\begin{center}
+  {\Huge \textbf{Junhao Zhao}}\\[-2pt]
+  \vspace{10pt}
+  \small
+  \faMapMarker \hspace{\spaceAfterLogo} Philadelphia, PA
+  $|$
+  \faPhone \hspace{\spaceAfterLogo} (215) 934-8962
+  $|$
+  \faEnvelope \hspace{\spaceAfterLogo} \href{mailto:JunZhao234@gmail.com}{JunZhao234@gmail.com}
+  $|$
+  \faGithub \hspace{\spaceAfterLogo} \href{https://github.com/jzhao234}{github.com/jzhao234}
+  $|$ \\
+  \faLinkedinSquare \hspace{\spaceAfterLogo} \href{https://www.linkedin.com/in/junhao-zhao/}{linkedin.com/in/junhao-zhao/}
+  $|$
+  \faGlobe \hspace{\spaceAfterLogo} \href{https://junhaozhao.com}{JunhaoZhao.com (Portfolio)}
+\end{center}
+
+%---------- EDUCATION ----------
+\section{Education}
+\sectionListStart
+
+\companyNameAndLocationHeading
+{Temple University — College of Science \& Technology}{Philadelphia, PA / Tokyo, JP}
+\titleAndDateHeading
+{B.S. in Computer Science (Studied Abroad Fall 2025)}{Fall 2022 \textbf{--} Spring 2026}
+\sectionListEnd
+
+%---------- EXPERIENCE ----------
+\section{Experience}
+\sectionListStart
+
+\companyNameAndLocationHeading
+{Fox Chase Cancer Center — Duy Lab}{Philadelphia, PA}
+\titleAndDateHeading
+{Undergraduate Researcher}{May 2025 \textbf{--} Present}
+\outerBulletListStart
+  \bulletItem{Built a full-stack research platform (Next.js, Tailwind CSS, FastAPI) to analyze and visualize drug synergy data from messy CSV/XLSX experimental workflows in cancer treatment research.}
+  \bulletItem{Tested code, analyzed outputs, and proposed algorithmic improvements for drug synergy modeling and analysis.}
+  \bulletItem{Presented weekly research progress and incorporated feedback from team members and the PI to refine analysis methods, improve workflows, and guide next steps.}
+\outerBulletListEnd
+
+\companyNameAndLocationHeading
+{Sora Ascent}{Philadelphia, PA}
+\titleAndDateHeading
+{Founder / Web Developer (Client Work)}{Feb 2026 \textbf{--} Present}
+\outerBulletListStart
+  \bulletItem{Delivered marketing websites for clients end-to-end, from requirements to shipped pages and feedback-based iterations.}
+  \bulletItem{Built and iterated quickly using Claude Code and Google Stitch, focusing on conversion-oriented structure (positioning, CTAs, lead capture) and maintainable code.}
+\outerBulletListEnd
+
+\companyNameAndLocationHeading
+{ITD-GBS}{Tokyo, Japan}
+\titleAndDateHeading
+{Software Engineering Intern}{Aug 2025 \textbf{--} Dec 2025}
+\outerBulletListStart
+  \bulletItem{Worked in an Agile workflow with weekly sprint planning/reviews, shipping Vue 3/Vite updates via PR-based collaboration, rapid iteration, and local Docker-based verification (basic usage).}
+  \bulletItem{Owned small features end-to-end, including implementation, PR review feedback, and post-merge verification.}
+\outerBulletListEnd
+
+\companyNameAndLocationHeading
+{Temple University}{Philadelphia, PA}
+\titleAndDateHeading
+{Course Assistant (STEM Leadership Fellow)}{Aug 2024 \textbf{--} May 2025}
+\outerBulletListStart
+  \bulletItem{Supported 60+ medical students in learning Python, Jupyter Notebook, and pandas through hands-on guidance in data-focused programming coursework.}
+  \bulletItem{Guided students through debugging and solving data-focused programming problems, including sorting, analyzing, and working with structured datasets.}
+\outerBulletListEnd
+
+\sectionListEnd
+
+%---------- PROJECTS ----------
+\section{Projects}
+\sectionListStart
+
+\resumeProjectHeading
+{\textbf{Baketsu} — Cloud Storage Solution \textit{(Next.js, TypeScript, FastAPI, Python, SQLite, AWS S3)}}{}
+\outerBulletListStart
+  \bulletItem{Designed a maintainable FastAPI backend architecture (models, routes, schemas, services) to support clean feature development and scalability.}
+  \bulletItem{Built a backend-controlled AWS S3 upload pipeline with verification and persisted file metadata in SQLite for reliable file tracking.}
+  \bulletItem{Implemented per-user file association and storage usage aggregation to support dashboard analytics and pricing breakdowns.}
+\outerBulletListEnd
+
+\resumeProjectHeading
+{\textbf{Drug Synergy Analyzer} — Research Tool \textit{(Next.js, TypeScript, FastAPI, Python, SciPy, Plotly)}}{}
+\outerBulletListStart
+  \bulletItem{Researched and implemented LL4/LL5 curve fitting and drug synergy methods in Python, translating Bliss and a custom SAPE-based approach into an end-to-end analysis pipeline.}
+  \bulletItem{Built a Python data pipeline that processes uploaded dose--response datasets into fitted models, computes synergy metrics, and generates visual outputs for downstream analysis.}
+  \bulletItem{Used Claude Code to speed up debugging and review parts of the codebase for potential security risks while iterating on the pipeline.}
+  \bulletItem{Developed interactive visualizations using Plotly and D3 (curve fits, heatmaps, summary tables) to make results interpretable and usable for researchers.}
+\outerBulletListEnd
+
+\sectionListEnd
+
+%---------- SKILLS ----------
+\section{Skills}
+\sectionListStart
+  \bulletItem{\textbf{Languages:} Python, JavaScript, TypeScript, SQL, Bash, Java, C, HTML/CSS}
+  \bulletItem{\textbf{Frameworks \& Libraries:} Next.js, React, Vue 3, FastAPI, Plotly, Tailwind CSS}
+  \bulletItem{\textbf{Tools \& Platforms:} Git, GitHub Actions, Vercel, AWS (EC2, S3), SQLite, Docker (basic), Claude Code (Terminal and VS Code Extension), GitHub Copilot}
+\sectionListEnd
+
+\end{document}
