@@ -337,7 +337,7 @@ rather than hiding keeps it from feeling like a database query.
 - Section structure should follow `SectionLabel` pattern
 - Replace `blueBorder` class usage with explicit `border border-line rounded-xl`
 - Use the accent token (`text-accent` / `bg-accent`) throughout
-- Skills sidebar: use `SkillTag` not `SkillsItem` (which has old styling)
+- Skills sidebar: use `SkillTag`
 - Image gallery: keep, it's a useful proof of work
 - GitHub / Demo links: compact utility button style, top of page near title
 
@@ -514,12 +514,12 @@ Priority sections (in visual weight order):
 
 Do not add more sections without removing something. The page is close to the right length.
 
-### Projects (`src/app/projects/page.tsx` + `ProjectCard.tsx` + `ProjectItem.tsx`)
+### Projects (`src/app/projects/page.tsx` + `ProjectCard.tsx`)
 
 Current state: done. On tokens, `max-w-5xl` container, display-font page header with signal rule, quiet filter row, homepage card pattern.
 
 Needs:
-- Nothing outstanding. `ProjectItem.tsx` is dead code and should be deleted.
+- Nothing outstanding.
 
 ### Project Detail (`src/app/projects/[selectedProject]/page.tsx`)
 
