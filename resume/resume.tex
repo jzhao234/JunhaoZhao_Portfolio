@@ -1,5 +1,5 @@
 %-------------------------
-% Resume in LaTeX — Junhao Zhao (Elcano-tailored)
+% Resume in LaTeX — Junhao Zhao
 %-------------------------
 
 \documentclass[letterpaper,11pt]{article}
@@ -119,6 +119,17 @@
 \sectionListStart
 
 \companyNameAndLocationHeading
+{ElcanoTek}{Philadelphia, PA}
+\titleAndDateHeading
+{Junior Solutions Engineer}{Jun 2026 \textbf{--} Present}
+\outerBulletListStart
+  \bulletItem{Built ElcanoTek's single sign-on service from scratch in Go, now used by every client deployment, with Argon2id passwords, TOTP two-factor auth, PKCE handoffs, and signed role sync with the Fleet AI agent platform.}
+  \bulletItem{Deploy and maintain the product stack for nine client companies, each on its own five-server Vultr environment with Cloudflare DNS and an isolated AWS SES/S3 email tenant, through scripted rollouts behind create-only API guards.}
+  \bulletItem{Cut branded-email generation time 4.6--14.6x and model cost 86--94\% by replacing LLM-written HTML with a deterministic renderer, validated in an 80-run A/B benchmark.}
+  \bulletItem{Build the data layer for AI programmatic-ad deal agents: guard-railed natural-language SQL over multi-billion-row S3 ad logs with AWS Athena (under a cent per typical query) and an MCP server for onboarding a new SSP.}
+\outerBulletListEnd
+
+\companyNameAndLocationHeading
 {Fox Chase Cancer Center — Duy Lab}{Philadelphia, PA}
 \titleAndDateHeading
 {Undergraduate Researcher}{May 2025 \textbf{--} Present}
@@ -126,15 +137,6 @@
   \bulletItem{Built a full-stack research platform (Next.js, Tailwind CSS, FastAPI) to analyze and visualize drug synergy data from messy CSV/XLSX experimental workflows in cancer treatment research.}
   \bulletItem{Tested code, analyzed outputs, and proposed algorithmic improvements for drug synergy modeling and analysis.}
   \bulletItem{Presented weekly research progress and incorporated feedback from team members and the PI to refine analysis methods, improve workflows, and guide next steps.}
-\outerBulletListEnd
-
-\companyNameAndLocationHeading
-{Sora Ascent}{Philadelphia, PA}
-\titleAndDateHeading
-{Founder / Web Developer (Client Work)}{Feb 2026 \textbf{--} Present}
-\outerBulletListStart
-  \bulletItem{Delivered marketing websites for clients end-to-end, from requirements to shipped pages and feedback-based iterations.}
-  \bulletItem{Built and iterated quickly using Claude Code and Google Stitch, focusing on conversion-oriented structure (positioning, CTAs, lead capture) and maintainable code.}
 \outerBulletListEnd
 
 \companyNameAndLocationHeading
@@ -146,15 +148,6 @@
   \bulletItem{Owned small features end-to-end, including implementation, PR review feedback, and post-merge verification.}
 \outerBulletListEnd
 
-\companyNameAndLocationHeading
-{Temple University}{Philadelphia, PA}
-\titleAndDateHeading
-{Course Assistant (STEM Leadership Fellow)}{Aug 2024 \textbf{--} May 2025}
-\outerBulletListStart
-  \bulletItem{Supported 60+ medical students in learning Python, Jupyter Notebook, and pandas through hands-on guidance in data-focused programming coursework.}
-  \bulletItem{Guided students through debugging and solving data-focused programming problems, including sorting, analyzing, and working with structured datasets.}
-\outerBulletListEnd
-
 \sectionListEnd
 
 %---------- PROJECTS ----------
@@ -162,11 +155,11 @@
 \sectionListStart
 
 \resumeProjectHeading
-{\textbf{Baketsu} — Cloud Storage Solution \textit{(Next.js, TypeScript, FastAPI, Python, SQLite, AWS S3)}}{}
+{\textbf{Big Brain} — Open-Source AI Memory (MCP Server \& CLI) \textit{(TypeScript, Node.js, MCP, Vitest)}}{}
 \outerBulletListStart
-  \bulletItem{Designed a maintainable FastAPI backend architecture (models, routes, schemas, services) to support clean feature development and scalability.}
-  \bulletItem{Built a backend-controlled AWS S3 upload pipeline with verification and persisted file metadata in SQLite for reliable file tracking.}
-  \bulletItem{Implemented per-user file association and storage usage aggregation to support dashboard analytics and pricing breakdowns.}
+  \bulletItem{Built and published an open-source MCP server and CLI (npm, official MCP Registry) that gives Claude Code, Codex, Cursor, and other AI assistants one shared memory kept as plain markdown.}
+  \bulletItem{Designed 27 MCP tools for search, capture, projects, tasks, and the note link graph, with offline full-text search plus optional on-device semantic search merged by Reciprocal Rank Fusion.}
+  \bulletItem{Made AI edits safe for personal notes with atomic, per-note locked writes and vault-containment checks, backed by 600+ Vitest tests and CI that installs the packed npm tarball before each release.}
 \outerBulletListEnd
 
 \resumeProjectHeading
@@ -174,7 +167,6 @@
 \outerBulletListStart
   \bulletItem{Researched and implemented LL4/LL5 curve fitting and drug synergy methods in Python, translating Bliss and a custom SAPE-based approach into an end-to-end analysis pipeline.}
   \bulletItem{Built a Python data pipeline that processes uploaded dose--response datasets into fitted models, computes synergy metrics, and generates visual outputs for downstream analysis.}
-  \bulletItem{Used Claude Code to speed up debugging and review parts of the codebase for potential security risks while iterating on the pipeline.}
   \bulletItem{Developed interactive visualizations using Plotly and D3 (curve fits, heatmaps, summary tables) to make results interpretable and usable for researchers.}
 \outerBulletListEnd
 
@@ -183,9 +175,9 @@
 %---------- SKILLS ----------
 \section{Skills}
 \sectionListStart
-  \bulletItem{\textbf{Languages:} Python, JavaScript, TypeScript, SQL, Bash, Java, C, HTML/CSS}
-  \bulletItem{\textbf{Frameworks \& Libraries:} Next.js, React, Vue 3, FastAPI, Plotly, Tailwind CSS}
-  \bulletItem{\textbf{Tools \& Platforms:} Git, GitHub Actions, Vercel, AWS (EC2, S3), SQLite, Docker (basic), Claude Code (Terminal and VS Code Extension), GitHub Copilot}
+  \bulletItem{\textbf{Languages:} Python, TypeScript, JavaScript, Go, SQL, Bash, Java, C, HTML/CSS}
+  \bulletItem{\textbf{Frameworks \& Libraries:} Next.js, React, Node.js, FastAPI, Vue 3, Tailwind CSS, Plotly, Vitest}
+  \bulletItem{\textbf{Tools \& Platforms:} Git, GitHub Actions, MCP (Model Context Protocol), npm, AWS (S3, SES, Athena, EC2), Cloudflare, Vultr, Vercel, PostgreSQL, SQLite, Docker (basic), Claude Code, Codex, GitHub Copilot}
 \sectionListEnd
 
 \end{document}
