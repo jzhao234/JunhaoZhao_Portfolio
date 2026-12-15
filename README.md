@@ -15,7 +15,8 @@ dark-first interface.
 - A persistent light/dark theme that is applied before first paint.
 - Search metadata, Open Graph imagery, structured person data, `robots.txt`,
   and a generated sitemap.
-- A downloadable resume plus direct GitHub and LinkedIn links.
+- A resume page that previews and downloads the PDF, plus direct GitHub and
+  LinkedIn links.
 
 ## Stack
 
@@ -93,7 +94,9 @@ instead of introducing one-off styling.
 The resume's source is `resume/resume.tex`. The site serves the PDF built
 from it, `public/files/Junhao_Zhao_Resume.pdf`, so edit the `.tex` and never
 the PDF. The `/resume` page shows that same PDF in the browser's viewer, with
-download and open-in-new-tab buttons; the footer link downloads it directly.
+download and open-in-new-tab buttons. Every "Resume" link on the site (the
+navbar, the homepage button and the footer) opens `/resume`; the page's
+Download PDF button is the one direct download.
 
 Push a change to `resume/` on any branch and the **Resume PDF** workflow
 (`.github/workflows/resume.yml`) compiles it and commits the new PDF to that

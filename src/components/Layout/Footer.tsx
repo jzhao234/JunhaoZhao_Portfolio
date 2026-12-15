@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const footerLinks = [
   { href: "https://www.linkedin.com/in/junhao-zhao/", label: "LinkedIn" },
   { href: "https://github.com/jzhao234", label: "GitHub" },
@@ -22,13 +24,12 @@ export default function Footer() {
               {label}
             </a>
           ))}
-          <a
-            href="/files/Junhao_Zhao_Resume.pdf"
-            download="ZhaoJunhaoResume.pdf"
+          <Link
+            href="/resume"
             className="text-[13px] text-subtle hover:text-accent transition-colors cursor-pointer"
           >
             Resume
-          </a>
+          </Link>
         </nav>
       </div>
     </footer>
