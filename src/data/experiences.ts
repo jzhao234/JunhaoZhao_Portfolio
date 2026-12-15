@@ -69,7 +69,7 @@ export const experiences: ExperienceType[] = [
     title: "STEM Leadership Fellow",
     org: "Temple University",
     location: "Philadelphia, PA",
-    date: "Sep 2024 – May 2025",
+    date: "Aug 2024 – May 2025",
     bullets: [
       "Assisted students in mastering the Jupyter Lab environment and programming in Python.",
       "Hosted office hours, providing tailored support to students and addressing individual learning needs.",
@@ -84,7 +84,7 @@ export const experiences: ExperienceType[] = [
     title: "Founder",
     org: "Sora Ascent",
     location: "Philadelphia, PA",
-    date: "Mar 2026 – Present",
+    date: "Feb 2026 – Present",
     bullets: [
       "Started a local web design service and packaged offerings into clear tiers to reduce sales friction and keep scope, pricing, and deliverables consistent.",
       "Performed outbound outreach to source leads and managed end-to-end delivery from discovery and copy to design, build, deployment, and iteration.",
@@ -98,10 +98,10 @@ export const experiences: ExperienceType[] = [
   {
     id: "lab-consultant",
     logo: { src: "/logo/Temple-Logo-T-Header.svg", alt: "Temple" },
-    title: "Lab Consultant Intern",
+    title: "Lab Consultant",
     org: "Temple University",
     location: "Philadelphia, PA",
-    date: "Sep 2023 – May 2025",
+    date: "Aug 2023 – May 2026",
     bullets: [
       "Diagnosed and resolved technical issues, ensuring optimal hardware functionality in the lab.",
       "Provided hands-on assistance, fostering a collaborative and positive work environment.",
