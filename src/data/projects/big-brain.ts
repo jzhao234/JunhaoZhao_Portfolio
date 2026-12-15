@@ -6,6 +6,9 @@ const bigBrain: ProjectTypes = {
   featured: true,
   slug: "big-brain",
   images: [
+    "/projects/bigBrain/graphView.png",
+    "/projects/bigBrain/noteHistory.png",
+    "/projects/bigBrain/linkMatrix.png",
     "/projects/bigBrain/assistant.png",
     "/projects/bigBrain/cli.png",
   ],
