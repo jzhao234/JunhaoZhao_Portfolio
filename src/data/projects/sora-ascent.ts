@@ -56,7 +56,7 @@ const soraAscent: ProjectTypes = {
     "Deployment",
     "Copywriting",
   ],
-  demoLink: "https:soraascent.com",
+  demoLink: "https://soraascent.com",
 };
 
 export default soraAscent;

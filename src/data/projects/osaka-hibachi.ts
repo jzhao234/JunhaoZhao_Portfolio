@@ -53,7 +53,7 @@ const osakaHibachi: ProjectTypes = {
     "Client Communication",
     "Deployment",
   ],
-  demoLink: "https:osakahibachiexpress.com",
+  demoLink: "https://osakahibachiexpress.com",
 };
 
 export default osakaHibachi;
