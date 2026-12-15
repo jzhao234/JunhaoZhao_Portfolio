@@ -92,7 +92,8 @@ instead of introducing one-off styling.
 
 The resume's source is `resume/resume.tex`. The site serves the PDF built
 from it, `public/files/Junhao_Zhao_Resume.pdf`, so edit the `.tex` and never
-the PDF.
+the PDF. The `/resume` page shows that same PDF in the browser's viewer, with
+download and open-in-new-tab buttons; the footer link downloads it directly.
 
 Push a change to `resume/` on any branch and the **Resume PDF** workflow
 (`.github/workflows/resume.yml`) compiles it and commits the new PDF to that

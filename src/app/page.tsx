@@ -66,7 +66,7 @@ export default function Home() {
               <GitHubIcon />
               GitHub
             </GhostLink>
-            <GhostLink href="/files/Junhao_Zhao_Resume.pdf" download="ZhaoJunhaoResume.pdf">
+            <GhostLink href="/resume">
               <ResumeIcon />
               Resume
             </GhostLink>
