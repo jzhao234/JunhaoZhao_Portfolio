@@ -36,7 +36,7 @@ src/
 └── utils/               # Skill categorization and image/text helpers
 public/
 ├── files/               # Downloadable resume (built from resume/)
-├── logo/                # Organization and technology marks
+├── logo/                # Organization logos
 └── projects/            # Project screenshots grouped by project
 resume/                  # LaTeX source of the resume
 scripts/                 # build-resume.sh: resume/ to public/files/
