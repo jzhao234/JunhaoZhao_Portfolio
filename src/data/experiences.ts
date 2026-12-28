@@ -38,7 +38,7 @@ export const experiences: ExperienceType[] = [
     id: "researcher",
     logo: { src: "/logo/Temple-Logo-T-Header.svg", alt: "Temple" },
     title: "Undergraduate Researcher",
-    org: "Fox Chase Cancer Center / Temple University",
+    org: "Fox Chase Cancer Center, Duy Lab",
     location: "Philadelphia, PA",
     date: "May 2025 – Present",
     bullets: [
