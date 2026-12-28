@@ -1,3 +1,6 @@
+import drugSynergy from "./projects/drug-synergy";
+import soraAscent from "./projects/sora-ascent";
+
 export type ExperienceType = {
   id: string;
   logo?: { src: string; alt: string };
@@ -44,7 +47,7 @@ export const experiences: ExperienceType[] = [
       "Provided technical insights in journal talks and weekly lab meetings to improve research outcomes.",
     ],
     skills: ["Next.js", "TypeScript", "Python", "Plotly", "FastAPI"],
-    link: "/projects/drug-synergy-finder",
+    link: `/projects/${drugSynergy.slug}`,
     importance: 2,
     featured: true,
   },
@@ -91,7 +94,7 @@ export const experiences: ExperienceType[] = [
       "Closed and delivered a paid client website for Osaka Hibachi Express (osakahibachiexpress.com), shipping a mobile-first site with strong Lighthouse results.",
     ],
     skills: ["Business Development", "Client Communication", "Product Thinking", "Copywriting", "UI/UX", "Delivery"],
-    link: "/projects/sora-ascent",
+    link: `/projects/${soraAscent.slug}`,
     importance: 2,
     featured: false,
   },
