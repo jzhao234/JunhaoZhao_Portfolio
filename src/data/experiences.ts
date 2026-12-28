@@ -23,7 +23,7 @@ export const experiences: ExperienceType[] = [
     location: "Philadelphia, PA",
     date: "Jun 2026 – Present",
     bullets: [
-      "Deploy and maintain ElcanoTek's product stack for nine client companies, each on its own five-server Vultr environment running single sign-on, the Fleet AI agent platform, an inventory classifier, a client dashboard host, and an email archive, with Cloudflare DNS and an isolated AWS SES/S3 email tenant.",
+      "Deploy and maintain ElcanoTek's product stack for 12 client deployments, each on its own five-server Vultr environment running single sign-on, the Fleet AI agent platform, an inventory classifier, a client dashboard host, and an email archive, with Cloudflare DNS and an isolated AWS SES/S3 email tenant.",
       "Scripted client rollouts end to end: creating servers and DNS records behind create-only API guards, registering SSO apps, verifying each deployment, and shipping config updates only while Fleet is idle.",
       "Built ElcanoTek's central authentication service from the ground up in Go, now the single sign-on every client deployment runs on, with Argon2id passwords, TOTP two-factor authentication, PKCE handoffs, and signed two-way role sync with Fleet, hardened through 20 security-review PRs across four repositories.",
       "Cut branded-email generation time 4.6–14.6x and model cost 86–94% by replacing model-written HTML with a deterministic renderer validated in an 80-run A/B benchmark, and parallelized MCP connector startup (up to 4.5x faster) with a deterministic tool catalog so the LLM prompt cache keeps hitting.",
